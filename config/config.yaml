@@ -1,0 +1,18 @@
+# 模型配置。默认全部本地，数据不出内网 —— 这是能卖给客户的前提。
+model:
+  provider: ollama
+  model: qwen2.5:7b
+  base_url: http://127.0.0.1:11434
+  # 换成云端（客户自己有配额时才这么干）：
+  # provider: deepseek
+  # model: deepseek-chat
+  # base_url: https://api.deepseek.com/v1
+  # 然后 export DEEPSEEK_API_KEY=...
+
+# 提示词文件；留空就用代码里的内置模板
+prompt: config/prompts/extract.yaml
+
+# 默认数据集与 schema
+defaults:
+  schema: config/schemas/invoice.json
+  dataset: data/samples/invoices.jsonl

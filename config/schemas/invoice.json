@@ -1,0 +1,57 @@
+{
+  "name": "invoice",
+  "description": "外贸形式发票 / 报价单（Proforma Invoice）的表头字段",
+  "fields": [
+    {
+      "name": "invoice_no",
+      "type": "string",
+      "required": true,
+      "pattern": "^[A-Za-z0-9/\\-]{4,24}$",
+      "description": "发票号 / 报价单号，如 PI-2026-0031"
+    },
+    {
+      "name": "issue_date",
+      "type": "date",
+      "required": true,
+      "description": "开票日期或报价日期"
+    },
+    {
+      "name": "seller",
+      "type": "string",
+      "required": true,
+      "description": "卖方公司名（中文或英文原样）"
+    },
+    {
+      "name": "buyer",
+      "type": "string",
+      "required": true,
+      "description": "买方公司名（中文或英文原样）"
+    },
+    {
+      "name": "currency",
+      "type": "enum",
+      "required": true,
+      "values": ["USD", "EUR", "CNY", "JPY"],
+      "description": "结算币种，用三位代码"
+    },
+    {
+      "name": "total_amount",
+      "type": "number",
+      "required": true,
+      "description": "总金额，只要数字，不要货币符号和千分位"
+    },
+    {
+      "name": "incoterm",
+      "type": "enum",
+      "required": false,
+      "values": ["FOB", "CIF", "CFR", "EXW", "DDP"],
+      "description": "贸易术语，没有就留空"
+    },
+    {
+      "name": "payment_terms",
+      "type": "string",
+      "required": false,
+      "description": "付款方式原文，如 T/T 30% 预付款"
+    }
+  ]
+}

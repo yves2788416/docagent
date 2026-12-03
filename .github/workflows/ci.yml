@@ -1,0 +1,58 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: 离线测试（Python ${{ matrix.python-version }}）
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.12"]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+
+      # 不需要 Ollama、不需要 GPU：测试里模型是 ScriptedLLM
+      - name: 安装依赖
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev]"
+
+      - name: 跑测试
+        run: pytest -q
+
+      # 用假模型跑一遍真实数据集，确保"数据 + schema + 评测台"这条链路是通的。
+      # 注意：这里只验证链路，不验证模型效果。
+      - name: 数据集与 schema 的自检
+        run: |
+          python - <<'PY'
+          from docagent.dataset import load_jsonl
+          from docagent.schema import Schema
+
+          schema = Schema.load("config/schemas/invoice.json")
+          samples = load_jsonl("data/samples/invoices.jsonl")
+          bad = []
+          for sample in samples:
+              result = schema.validate(sample.gold)
+              if not result.ok:
+                  bad.append((sample.id, result.problems))
+          assert not bad, f"标注不合规：{bad}"
+          print(f"OK: {len(samples)} 条样本，{len(schema.fields)} 个字段，标注全部合规")
+          PY

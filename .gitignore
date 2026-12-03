@@ -1,0 +1,31 @@
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+build/
+dist/
+
+# ---- 测试缓存 ----
+.pytest_cache/
+.ruff_cache/
+
+# ---- 运行时产物 ----
+runs/
+reports/
+*.log
+
+# ---- 真实客户单据：绝对不能进仓库 ----
+# 放 data/customers/ 下，已被忽略
+data/customers/
+data/private/
+
+# ---- 环境变量 ----
+.env
+
+# ---- 编辑器 / 系统 ----
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,14 @@
+PROFORMA INVOICE
+
+Invoice No.: PI-2026-0031
+Date: 2026-03-04
+
+Seller: Chongqing Yuanda Trading Co., Ltd.
+Buyer: Global Parts LLC, Houston, TX
+
+Description: Motorcycle brake pads, model BP-220, 1,200 sets
+Unit price: USD 15.375
+Total amount: USD 18,450.00
+
+Incoterm: FOB Shanghai
+Payment terms: T/T 30% deposit, balance before shipment
